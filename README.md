@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Emerald Realms — 3D Minecraft Network Website & Discord Store
 
-## Getting Started
+A dark-fantasy 3D Minecraft server network website built with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, **Three.js / React Three Fiber / Drei**, **Framer Motion**, and **Supabase**.
 
-First, run the development server:
+## Key Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **3D Minecraft Fantasy World**: Floating voxel castle citadel, rotating emerald crystals, floating islands, firefly particles, fog, mouse parallax, scroll-based camera motion, and automatic fallback for WebGL-unavailable or `prefers-reduced-motion` devices.
+- **Discord-Based Store (No Payment Gateway)**:
+  - **3 Default Categories**: `RANKS`, `COINS`, `CRATE KEYS`
+  - **9 Initial Placeholder Products**: `Rank I–III`, `Coin Pack I–III`, `Crate Key I–III`
+  - **Invoice Purchase Flow**: Clicking **BUY NOW** opens the animated Discord Invoice Modal, collects Minecraft username & edition (Java/Bedrock), saves the invoice request, copies the formatted invoice to the clipboard (with manual fallback if blocked), and opens your Discord invite URL.
+- **Central Configuration System**:
+  - `src/config/site.config.ts`
+  - `src/config/store.config.ts`
+  - `src/config/features.config.ts`
+  - `src/config/navigation.config.ts`
+  - Changes made in `/admin` persist in Supabase PostgreSQL (`site_settings`, `categories`, `products`, `news_posts`, `faq_items`) and override the defaults.
+- **Protected Admin Dashboard (`/admin`)**:
+  - Role-checked on both server and database RLS (`profiles.role = 'admin'`).
+  - Manage Products, Categories, Invoices (search/filter/approve/reject/deliver), Website & Discord settings, Section visibility, News, and FAQ.
+- **Live Server Status (`/api/server-status`)**:
+  - Server-side query to `api.mcsrvstat.us/3/<ip>` with graceful fallback when unconfigured.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup Instructions
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Configure Environment Variables**:
+   Copy `.env.example` to `.env.local` and fill in your Supabase credentials:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-## Learn More
+3. **Run Supabase Migrations**:
+   Open your Supabase project's **SQL Editor** and run in order:
+   - `supabase/migrations/001_initial_schema.sql`
+   - `supabase/migrations/002_seed_data.sql`
 
-To learn more about Next.js, take a look at the following resources:
+4. **Create Your First Admin User**:
+   Register an account via `/login`, then run in the Supabase SQL Editor:
+   ```sql
+   UPDATE public.profiles
+   SET role = 'admin'
+   WHERE email = 'your-admin-email@example.com';
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+5. **Run Development Server**:
+   ```bash
+   npm run dev
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploying to Vercel
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub/GitLab/Bitbucket.
+2. Import the project in **Vercel**.
+3. Add the environment variables from `.env.example` in **Vercel → Project Settings → Environment Variables**.
+4. Deploy!

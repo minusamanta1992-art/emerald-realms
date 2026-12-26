@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+[data-theme="emerald"] {
+  --bg-obsidian: #040a07;
+  --bg-surface: #08130e;
+  --bg-elevated: #0d1d15;
+  --primary: #10b981;
+  --primary-bright: #34d399;
+  --accent: #d4af37;
+  --accent-bright: #f5d061;
+  --text-main: #f3f7f4;
+  --text-muted: #9cb3a5;
+  --border-subtle: rgba(16, 185, 129, 0.22);
+  --border-gold: rgba(212, 175, 55, 0.35);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="obsidian-gold"] {
+  --bg-obsidian: #060608;
+  --bg-surface: #0e0e12;
+  --bg-elevated: #16161c;
+  --primary: #d4af37;
+  --primary-bright: #f5d061;
+  --accent: #10b981;
+  --accent-bright: #34d399;
+  --text-main: #faf8f2;
+  --text-muted: #b0a999;
+  --border-subtle: rgba(212, 175, 55, 0.28);
+  --border-gold: rgba(16, 185, 129, 0.32);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+[data-theme="ancient-jade"] {
+  --bg-obsidian: #030b0b;
+  --bg-surface: #071616;
+  --bg-elevated: #0b2221;
+  --primary: #14b8a6;
+  --primary-bright: #2dd4bf;
+  --accent: #eab308;
+  --accent-bright: #fde047;
+  --text-main: #f0fdfa;
+  --text-muted: #94b8b4;
+  --border-subtle: rgba(20, 184, 166, 0.25);
+  --border-gold: rgba(234, 179, 8, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-main);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-obsidian);
+  color: var(--text-main);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), monospace;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: #133526;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Subtle dark fantasy glass panel */
+.fantasy-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(11, 26, 19, 0.84) 0%,
+    rgba(5, 12, 9, 0.92) 100%
+  );
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.gold-shimmer-border {
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.emerald-glow {
+  box-shadow: 0 0 28px rgba(16, 185, 129, 0.25);
+}
+
+@keyframes lightningFlash {
+  0%, 92%, 96%, 100% {
+    opacity: 0;
+  }
+  93%, 95% {
+    opacity: 0.22;
+  }
+  94% {
+    opacity: 0.06;
+  }
+}
+
+.animate-lightning {
+  animation: lightningFlash 14s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-lightning {
+    animation: none;
+  }
 }
