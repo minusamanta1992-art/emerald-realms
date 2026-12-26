@@ -4,6 +4,8 @@ import './globals.css';
 import { getSiteData } from '@/lib/data';
 import { SiteProvider } from '@/components/providers/SiteProvider';
 
+export const instant = false;
+
 const cinzel = Cinzel({
   subsets: ['latin'],
   weight: ['500', '600', '700', '800'],
